@@ -570,7 +570,7 @@ $mobile-home-page-gradient: linear-gradient(
 .text-anim {
   opacity: 0;
   display: inline-block;
-  animation: textAnim 0.5s ease forwards;
+  animation: textAnim 0.75s ease forwards;
   animation-delay: 0.8s;
   transform: translate3d(0px, 9px, 0px) skew(0deg, 2deg);
   translate: none;
@@ -586,16 +586,16 @@ $mobile-home-page-gradient: linear-gradient(
   }
   &:nth-of-type(2) {
     // font-family: "IKOB Italic";
-    animation-delay: 0.9s;
+    animation-delay: 0.85s;
   }
   &:nth-of-type(3) {
-    animation-delay: 1s;
+    animation-delay: .9s;
   }
   &:nth-of-type(4) {
-    animation-delay: 1.1s;
+    animation-delay: .95s;
   }
   &:nth-of-type(5) {
-    animation-delay: 1.2s;
+    animation-delay: 1s;
   }
 }
 .banner-four-area {
