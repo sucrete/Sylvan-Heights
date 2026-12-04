@@ -2565,7 +2565,6 @@ textarea,
   }
 }
 
-
 // promotional pop-up (home page) — same modal behavior as MariMack's,
 // but built from a frosted-glass card (masked by mask.svg) with content.svg on top
 .promo-popup {
@@ -2621,7 +2620,8 @@ textarea,
     background: rgba(255, 255, 255, 0.85);
     -webkit-backdrop-filter: blur(21px);
     backdrop-filter: blur(21px);
-    -webkit-mask: url("../assets/images/decorative/mask.svg") center / contain no-repeat;
+    -webkit-mask: url("../assets/images/decorative/mask.svg") center / contain
+      no-repeat;
     mask: url("../assets/images/decorative/mask.svg") center / contain no-repeat;
   }
   &__content {
@@ -2632,6 +2632,22 @@ textarea,
     height: 100%;
     object-fit: contain;
     object-position: center;
+  }
+  // gift tag: pinned to the card's top-left corner, hanging slightly off it.
+  // Sized as a % of the card so it scales down with it on mobile.
+
+  &__tag {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 60%;
+    height: auto;
+    transform: translate(-16%, -27%);
+    pointer-events: none;
+    // less overhang on phones so it doesn't run off the screen edge
+    @media (max-width: 575px) {
+      transform: translate(-10%, -30%);
+    }
   }
   &__close {
     position: absolute;

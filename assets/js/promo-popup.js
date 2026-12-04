@@ -64,11 +64,24 @@ document.addEventListener("DOMContentLoaded", function () {
 
   if (wasDismissed()) return;
 
-  // never show an empty card: wait for the content image, then honor the delay
+  // never show a half-loaded card: wait for every image in it (content + tag),
+  // then honor the delay. A failed decorative image doesn't block the pop-up.
   function scheduleOpen() {
     const wait = Math.max(0, popUpDelayMs - (performance.now() - pageStart));
     setTimeout(openPopup, wait);
   }
-  if (content.complete && content.naturalWidth) scheduleOpen();
-  else content.addEventListener("load", scheduleOpen, { once: true });
+  const images = Array.from(popup.querySelectorAll(".promo-popup__frame img"));
+  Promise.all(
+    images.map((img) =>
+      img.complete
+        ? Promise.resolve()
+        : new Promise((resolve) => {
+            img.addEventListener("load", resolve, { once: true });
+            img.addEventListener("error", resolve, { once: true });
+          })
+    )
+  ).then(() => {
+    // the content image is the pop-up itself: if it failed, don't open
+    if (content.naturalWidth) scheduleOpen();
+  });
 });
